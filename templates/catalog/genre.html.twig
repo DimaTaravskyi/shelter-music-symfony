@@ -25,6 +25,7 @@
                         <th>Виконавець</th>
                         <th>Назва</th>
                         <th>Тривалість</th>
+                        <th>Прослухати</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -34,6 +35,12 @@
                             <td>{{ track.artist }}</td>
                             <td>{{ track.title }}</td>
                             <td class="muted">{{ track.durationSeconds }} с</td>
+                            <td>
+                                <audio controls preload="none" style="height: 32px;">
+                                    <source src="{{ track.audioFile }}" type="audio/mpeg">
+                                    Ваш браузер не підтримує аудіо.
+                                </audio>
+                            </td>
                         </tr>
                     {% endfor %}
                 </tbody>
