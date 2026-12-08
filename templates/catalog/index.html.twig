@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Каталог — Shelter of Music{% endblock %}
+
+{% block body %}
+    <h1>Жанри музики</h1>
+
+    {% if genres is empty %}
+        <div class="card">
+            <p class="muted">Жанрів поки немає. Додайте їх через <a href="/admin">адмін-панель</a>.</p>
+        </div>
+    {% else %}
+        {% for genre in genres %}
+            <div class="card">
+                <h3>
+                    <a href="{{ path('app_genre_show', {id: genre.id}) }}">{{ genre.name }}</a>
+                </h3>
+                {% if genre.description %}
+                    <p class="muted">{{ genre.description }}</p>
+                {% endif %}
+                <p class="muted">Треків у жанрі: {{ genre.tracks|length }}</p>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <h2>Усі треки ({{ tracks|length }})</h2>
+    {% if tracks is not empty %}
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Виконавець</th>
+                        <th>Назва</th>
+                        <th>Жанр</th>
+                        <th>Файл</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for track in tracks %}
+                        <tr>
+                            <td>{{ track.artist }}</td>
+                            <td>{{ track.title }}</td>
+                            <td><a href="{{ path('app_genre_show', {id: track.genre.id}) }}">{{ track.genre.name }}</a></td>
+                            <td class="muted">{{ track.audioFile }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

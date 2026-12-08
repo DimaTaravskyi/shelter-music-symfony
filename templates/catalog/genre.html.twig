@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ genre.name }} — Shelter of Music{% endblock %}
+
+{% block body %}
+    <p><a href="{{ path('app_home') }}" style="color:#9b87f5;">← Назад до каталогу</a></p>
+
+    <div class="card">
+        <h1>{{ genre.name }}</h1>
+        {% if genre.description %}
+            <p class="muted">{{ genre.description }}</p>
+        {% endif %}
+    </div>
+
+    <h2>Треки жанру ({{ genre.tracks|length }})</h2>
+
+    {% if genre.tracks is empty %}
+        <p class="muted">У цьому жанрі ще немає треків.</p>
+    {% else %}
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Виконавець</th>
+                        <th>Назва</th>
+                        <th>Тривалість</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for track in genre.tracks %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ track.artist }}</td>
+                            <td>{{ track.title }}</td>
+                            <td class="muted">{{ track.durationSeconds }} с</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

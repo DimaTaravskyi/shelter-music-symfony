@@ -1,23 +1,33 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
-
-        {% block javascripts %}
-        {% endblock %}
-
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Shelter of Music{% endblock %}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #121218; color: #eaeaf0; margin: 0; padding: 0; }
+        header { background: #1c1c26; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e2e3d; }
+        header a { color: #9b87f5; text-decoration: none; font-weight: 600; margin-left: 16px; }
+        main { max-width: 900px; margin: 32px auto; padding: 0 20px; }
+        .card { background: #1c1c26; border: 1px solid #2e2e3d; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+        .card h3 { margin: 0 0 8px; }
+        .card a { color: #c4b5fd; text-decoration: none; }
+        .muted { color: #9ca3af; font-size: 0.9rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { text-align: left; padding: 10px; border-bottom: 1px solid #2e2e3d; }
+    </style>
+</head>
+<body>
+    <header>
+        <strong>Shelter of Music</strong>
+        <nav>
+            <a href="{{ path('app_home') }}">Каталог</a>
+            <a href="{{ path('api_tracks') }}">JSON API</a>
+            <a href="/admin">Адмінка</a>
+        </nav>
+    </header>
+    <main>
         {% block body %}{% endblock %}
-    </body>
+    </main>
+</body>
 </html>
