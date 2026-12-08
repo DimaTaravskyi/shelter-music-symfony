@@ -29,8 +29,8 @@ class DashboardController extends AbstractDashboardController
 
     public function configureMenuItems(): iterable
     {
-        yield MenuItem::linkToCrud('Жанри', 'fas fa-layer-group', Genre::class);
-        yield MenuItem::linkToCrud('Треки', 'fas fa-music', Track::class);
+        yield MenuItem::linkTo(GenreCrudController::class, 'Жанри', 'fas fa-layer-group');
+        yield MenuItem::linkTo(TrackCrudController::class, 'Треки', 'fas fa-music');
         yield MenuItem::linkToUrl('На сайт', 'fas fa-globe', '/');
         yield MenuItem::linkToLogout('Вийти', 'fas fa-sign-out-alt');
     }
